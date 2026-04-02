@@ -1,5 +1,4 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { FiTarget, FiLayers, FiSmartphone } from 'react-icons/fi';
 
 const approach = [
@@ -8,39 +7,7 @@ const approach = [
   { step: '03', icon: <FiSmartphone />, title: 'Responsive experiences', color: 'var(--text-secondary)' },
 ];
 
-const stats = [
-  { value: 2, suffix: '+', label: 'Years Of Experience' },
-  { value: 15, suffix: '+', label: 'Projects Completed' },
-  { value: 5, suffix: '+', label: 'Clients Served' },
-];
 
-function AnimatedCounter({ end, suffix }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!isInView) return;
-    let current = 0;
-    const increment = end / 40;
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= end) {
-        setCount(end);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(current));
-      }
-    }, 30);
-    return () => clearInterval(timer);
-  }, [isInView, end]);
-
-  return (
-    <span ref={ref} className="gradient-text" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 3vw, 2.25rem)', fontWeight: 700 }}>
-      {String(count).padStart(2, '0')}{suffix}
-    </span>
-  );
-}
 
 export default function About() {
   return (
@@ -123,27 +90,7 @@ export default function About() {
           </div>
         </motion.div>
 
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="glass-card"
-          style={{ padding: '40px', maxWidth: '640px', margin: '0 auto' }}
-        >
-          <div className="stats-grid">
-            {stats.map((stat, i) => (
-              <div key={i} style={{ position: 'relative' }}>
-                <AnimatedCounter end={stat.value} suffix={stat.suffix} />
-                <p style={{ color: 'var(--text-secondary)', fontSize: 'clamp(0.7rem, 1vw, 0.875rem)', marginTop: '4px', fontWeight: 500 }}>{stat.label}</p>
-                {i < stats.length - 1 && (
-                  <div style={{ position: 'absolute', right: 0, top: '50%', transform: 'translateY(-50%)', width: '1px', height: '48px', background: 'var(--border-color)' }} />
-                )}
-              </div>
-            ))}
-          </div>
-        </motion.div>
+
       </div>
     </section>
   );
